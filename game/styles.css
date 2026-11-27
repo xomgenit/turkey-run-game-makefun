@@ -1,0 +1,76 @@
+/* Gobble Dash page shell: a warm autumn backdrop around the canvas.
+   The game itself draws everything on the canvas; this file only frames it. */
+
+:root {
+  --bark: #3b2416;
+  --pumpkin: #d97a26;
+  --cream: #f7ead2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #7a3b16 0%, rgba(122, 59, 22, 0) 60%),
+    linear-gradient(180deg, #2a1709 0%, #1c0f05 100%);
+  color: var(--cream);
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+#stage-wrap {
+  width: min(100%, 1000px);
+  text-align: center;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 960 / 640;
+  border: 6px solid var(--bark);
+  border-radius: 14px;
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.55),
+    0 0 0 2px rgba(217, 122, 38, 0.35);
+  background: #f3e3c2;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+#fallback-note {
+  margin: 10px auto 0;
+  max-width: 720px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(247, 234, 210, 0.75);
+}
+
+/* On narrow screens, spend the pixels on the game, not the frame. */
+@media (max-width: 640px) {
+  body {
+    padding: 6px;
+  }
+
+  #game-canvas {
+    border-width: 3px;
+    border-radius: 8px;
+  }
+
+  #fallback-note {
+    font-size: 12px;
+  }
+}
